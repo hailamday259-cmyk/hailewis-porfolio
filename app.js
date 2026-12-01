@@ -197,15 +197,19 @@ function content(view, project, collection = 'general') {
     default:
       return `<div class="shell">
         <section class="hero">
-          <img class="avatar" src="${escapeText(portfolio.site.avatar)}" alt="Chân dung ${escapeText(portfolio.name)}" width="68" height="68">
-          <p class="eyebrow">${escapeText(portfolio.role)}</p>
-          <h1>${escapeText(portfolio.name)}</h1>
-          <p>${escapeText(portfolio.intro)}</p>
-          <ul class="tags" aria-label="Lĩnh vực chuyên môn">${portfolio.tags.map(tag => `<li>${escapeText(tag)}</li>`).join('')}</ul>
-          <div class="actions">
-            <a class="button button-primary" href="#selected-work">${escapeText(portfolio.labels.toProjects)} <span class="icon-arrow icon-down" aria-hidden="true"></span></a>
-            <a class="button" href="#contact">${escapeText(portfolio.labels.contact)}</a>
+          <div class="hero-copy">
+            <p class="eyebrow">${escapeText(portfolio.role)}</p>
+            <h1>${escapeText(portfolio.name)}</h1>
+            <p>${escapeText(portfolio.intro)}</p>
+            <ul class="tags" aria-label="Lĩnh vực chuyên môn">${portfolio.tags.map(tag => `<li>${escapeText(tag)}</li>`).join('')}</ul>
+            <div class="actions">
+              <a class="button button-primary" href="#selected-work">${escapeText(portfolio.labels.toProjects)} <span class="icon-arrow icon-down" aria-hidden="true"></span></a>
+              <a class="button" href="#contact">${escapeText(portfolio.labels.contact)}</a>
+            </div>
           </div>
+          <figure class="hero-portrait">
+            <img src="${escapeText(portfolio.site.avatar)}" alt="Chân dung ${escapeText(portfolio.name)}" width="1173" height="1341" fetchpriority="high" decoding="async">
+          </figure>
         </section>
         ${featuredProjects(collection)}
         <div class="portfolio-content">${portfolio.other}</div>
