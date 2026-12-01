@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Chọn công cụ cho dự án</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .picker { padding-block: 40px 64px; }
+    .picker h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 34px; letter-spacing: -.03em; margin-bottom: 10px; }
+    .picker > p { max-width: 70ch; color: var(--muted); }
+    .picker .note {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-left: 2px solid var(--accent);
+      background: #fffaf3;
+      font-size: 14px;
+    }
+    .bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding: 12px 0;
+      border-top: 1px solid var(--divider);
+      background: var(--paper);
+    }
+    .bar output { font-size: 14px; color: var(--muted); }
+    .job { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--divider); }
+    .job:first-of-type { border-top: 0; }
+    .job h2 { font-size: 19px; letter-spacing: -.02em; }
+    .job > p { margin-top: 2px; color: var(--muted); font-size: 13px; }
+    .group { margin-top: 12px; }
+    .group-name {
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 650;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+    .opts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px 5px 6px;
+      border: 1px solid var(--divider);
+      border-radius: 999px;
+      background: #fffaf3;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .opt:hover { border-color: var(--muted); }
+    .opt input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .opt:has(input:checked) { border-color: var(--accent); background: #f3e3dd; font-weight: 600; }
+    .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .opt .tool-mark { width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+  <main class="shell picker" id="main">
+    <h1>Chọn công cụ cho dự án</h1>
+    <p>
+      Tick công cụ đã dùng cho từng dự án, rồi bấm <b>Ghi vào bản nháp</b>. Sang
+      trình chỉnh sửa, tải lại trang và bấm <b>Lưu &amp; xuất bản</b> là lên website.
+    </p>
+    <p class="note" id="status">Đang tải…</p>
+    <div id="jobs"></div>
+    <div class="bar" hidden id="bar">
+      <button class="button button-primary" type="button" id="save">Ghi vào bản nháp</button>
+      <button class="button" type="button" id="drop">Xoá bản nháp của trình duyệt này</button>
+      <output id="result"></output>
+    </div>
+  </main>
+
+  <script src="./content.js"></script>
+  <script src="./studio-store.js"></script>
+  <script>
+  'use strict';
+  (async () => {
+    const statusLine = document.getElementById('status');
+    const jobs = document.getElementById('jobs');
+    const bar = document.getElementById('bar');
+    const result = document.getElementById('result');
+    const say = (node, text) => { node.textContent = text; };
+
+    if (!portfolio.toolkit) {
+      say(statusLine, 'Bản content.js đang dùng chưa có bộ công cụ. Hãy tải lại trang sau khi cập nhật website.');
+      return;
+    }
+
+    // The editor keeps its draft here; reuse the record so nothing else in it is lost.
+    let record = null;
+    try { record = await studioRecord('readonly'); }
+    catch { say(statusLine, 'Trình duyệt không cho đọc bộ nhớ cục bộ, nên không ghi được bản nháp.'); return; }
+
+    const base = record?.data ? structuredClone(record.data) : structuredClone(portfolio);
+    say(statusLine, record
+      ? 'Đang sửa bản nháp sẵn có của trình duyệt này — cùng bản nháp mà trình chỉnh sửa dùng.'
+      : 'Chưa có bản nháp nào. Ghi lần đầu sẽ tạo một bản nháp mới từ nội dung đang xuất bản.');
+
+    const groups = portfolio.toolCategories || {};
+    const order = Object.keys(portfolio.toolkit);
+    // A tool may be tagged with several categories; show one checkbox, in the first.
+    const home = new Map(order.map(id => [id, (portfolio.toolkit[id].cat || [])[0]]));
+
+    for (const project of base.projects) {
+      const picked = new Set(Array.isArray(project.tools) ? project.tools : []);
+      const job = document.createElement('section');
+      job.className = 'job';
+
+      const title = document.createElement('h2');
+      title.textContent = project.title || project.id;
+      const meta = document.createElement('p');
+      meta.textContent = project.meta || project.id;
+      job.append(title, meta);
+
+      for (const [key, label] of Object.entries(groups)) {
+        const ids = order.filter(id => home.get(id) === key);
+        if (!ids.length) continue;
+        const group = document.createElement('div');
+        group.className = 'group';
+        const name = document.createElement('p');
+        name.className = 'group-name';
+        name.textContent = label;
+        const opts = document.createElement('div');
+        opts.className = 'opts';
+        for (const id of ids) {
+          const tool = portfolio.toolkit[id];
+          const opt = document.createElement('label');
+          opt.className = 'opt';
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          box.id = 'pick-' + project.id + '-' + id;
+          box.checked = picked.has(id);
+          box.dataset.project = project.id;
+          box.dataset.tool = id;
+          const mark = document.createElement('span');
+          mark.className = 'tool-mark';
+          if (/^#[0-9a-f]{3,8}$/i.test(tool.color || '')) mark.style.background = tool.color;
+          mark.textContent = tool.mark || tool.name.slice(0, 2);
+          opt.append(box, mark, document.createTextNode(tool.name));
+          opts.append(opt);
+        }
+        group.append(name, opts);
+        job.append(group);
+      }
+      jobs.append(job);
+    }
+    bar.hidden = false;
+
+    const collect = () => {
+      const chosen = new Map();
+      for (const box of jobs.querySelectorAll('input:checked')) {
+        const list = chosen.get(box.dataset.project) || [];
+        list.push(box.dataset.tool);
+        chosen.set(box.dataset.project, list);
+      }
+      return chosen;
+    };
+
+    document.getElementById('save').addEventListener('click', async () => {
+      const chosen = collect();
+      try {
+        await studioRecord('readwrite', saved => {
+          const next = saved ? structuredClone(saved) : { data: structuredClone(portfolio) };
+          for (const project of next.data.projects) {
+            // Keep the catalogue's order so every project reads the same way.
+            const list = (chosen.get(project.id) || []).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+            if (list.length) project.tools = list;
+            else delete project.tools;
+          }
+          next.data.toolkit = portfolio.toolkit;
+          next.data.toolCategories = portfolio.toolCategories;
+          next.data.labels = { ...next.data.labels, toolkit: portfolio.labels.toolkit };
+          return next;
+        });
+        const total = [...chosen.values()].reduce((sum, list) => sum + list.length, 0);
+        say(result, 'Đã ghi ' + total + ' lựa chọn cho ' + chosen.size + ' dự án. Mở trình chỉnh sửa, tải lại trang rồi bấm Lưu & xuất bản.');
+      } catch (error) {
+        say(result, 'Chưa ghi được: ' + error.message);
+      }
+    });
+
+    document.getElementById('drop').addEventListener('click', async () => {
+      try {
+        await studioRecord('readwrite', () => undefined);
+        say(result, 'Đã xoá bản nháp. Trình duyệt này quay lại hiển thị nội dung đang xuất bản. Tải lại trang để bắt đầu lại.');
+      } catch (error) {
+        say(result, 'Chưa xoá được: ' + error.message);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

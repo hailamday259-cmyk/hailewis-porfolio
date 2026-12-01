@@ -903,8 +903,8 @@ const portfolio = {
     "sheets": {
       "name": "Google Sheets",
       "cat": [
-        "analyse",
-        "plan"
+        "plan",
+        "analyse"
       ],
       "mark": "GSh",
       "color": "#0F9D58"
