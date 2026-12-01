@@ -653,7 +653,7 @@ const portfolio = {
     "footerExplore": "Khám phá",
     "toolkit": "Công cụ sử dụng"
   },
-  "edition": "123ceb9a-29cb-4a24-88c1-7a367e7a30bb",
+  "edition": "21a742fc-6a57-4670-acde-a97893f048fa",
   "toolkit": {
     "wordpress": {
       "name": "WordPress",
