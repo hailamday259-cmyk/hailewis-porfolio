@@ -4,9 +4,11 @@ Dịch vụ chỉ cho tài khoản hailamday259-cmyk xuất bản nội dung và
 
 ## 1. Triển khai Cloudflare Worker
 
-Trong Cloudflare Workers & Pages, tạo Worker tên hailewis-portfolio-publisher. Dán toàn bộ worker.mjs vào trình sửa mã và Deploy. Sao chép địa chỉ HTTPS workers.dev vừa được Cloudflare cấp.
+Worker hiện dùng https://hailewis-porfolio.hailamday259.workers.dev.
 
-Có thể triển khai bằng CLI trong thư mục publisher bằng lệnh npx wrangler deploy. Worker dùng Web Crypto có sẵn.
+Repo có wrangler.jsonc ở thư mục gốc để chạy publisher/worker.mjs cùng tài nguyên website. Trong Cloudflare → hailewis-porfolio → Settings → Builds, dùng nhánh main, thư mục gốc của repo, bỏ trống Build command và đặt Deploy command thành npx wrangler deploy. Sau đó chạy lại deployment mới nhất.
+
+Sau khi triển khai đúng mã, /auth/start báo cần cấu hình GitHub App khi chưa đặt khóa. Đường dẫn này cần được Worker xử lý. Trang chủ tiếp tục phục vụ portfolio.
 
 ## 2. Tạo GitHub App
 
@@ -14,7 +16,7 @@ Mở https://github.com/settings/apps/new bằng tài khoản hailamday259-cmyk.
 
 - Tên app duy nhất, ví dụ Hailewis Portfolio Publisher.
 - Homepage URL dùng https://hailamday259-cmyk.github.io/hailewis-porfolio/
-- Callback URL dùng địa chỉ Worker ở bước 1, thêm /auth/callback.
+- Callback URL dùng https://hailewis-porfolio.hailamday259.workers.dev/auth/callback.
 - Bỏ chọn Active trong Webhook.
 - Repository permissions gồm Contents — Read and write và Pages — Read-only. Metadata được cấp tự động.
 - Chỉ cho phép cài app trên tài khoản của bạn.
@@ -33,9 +35,9 @@ Lưu biến và Deploy. Các giá trị Secret được nhập trực tiếp và
 
 ## 4. Kết nối editor
 
-Trong publisher-config.js ở gốc repo, điền địa chỉ HTTPS Worker vào trường api. Ví dụ hình thức https://TEN-WORKER.TEN-TAI-KHOAN.workers.dev. Commit vào nhánh gh-pages để GitHub Pages cập nhật editor, đồng thời đồng bộ main. Đóng gói lại ZIP theo bundle-files.json nếu cập nhật bản ZIP tải sẵn.
+publisher-config.js đã dùng https://hailewis-porfolio.hailamday259.workers.dev.
 
-Mở editor.html, nhập mã mở khóa, chọn Đăng nhập GitHub và cấp quyền cho app. Sau khi kết nối, dùng Lưu & xuất bản. Theo dõi trạng thái commit và triển khai. Lưu thay đổi tiếp tục lưu bản nháp trên trình duyệt.
+Mở https://hailamday259-cmyk.github.io/hailewis-porfolio/editor.html, nhập mã mở khóa, chọn Đăng nhập GitHub và cấp quyền cho app. Sau khi kết nối, dùng Lưu & xuất bản. Theo dõi trạng thái commit và triển khai. Lưu thay đổi tiếp tục lưu bản nháp trên trình duyệt.
 
 ## Vận hành
 

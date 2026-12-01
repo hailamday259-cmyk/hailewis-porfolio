@@ -126,6 +126,9 @@ async function route(req, env) {
 }
 export default {
   async fetch(req,env) {
+    const path=new URL(req.url).pathname;
+    const api=path.startsWith('/auth/') || ['/session','/publish','/status'].includes(path);
+    if(!api && env.ASSETS) return env.ASSETS.fetch(req);
     const allowed=req.headers.get('Origin')===env.EDITOR_ORIGIN;
     let res;
     if(req.method==='OPTIONS') res=new Response(null,{status:allowed?204:403});

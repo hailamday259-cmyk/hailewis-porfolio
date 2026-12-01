@@ -1,4 +1,5 @@
 [
+  ".assetsignore",
   "HUONG-DAN.txt",
   "app.js",
   "assets/anzen-homepage.jpg",
@@ -72,5 +73,6 @@
   "studio.css",
   "styles.css",
   "vendor/JSZip-LICENSE.txt",
-  "vendor/jszip.min.js"
+  "vendor/jszip.min.js",
+  "wrangler.jsonc"
 ]

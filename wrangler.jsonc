@@ -1,0 +1,15 @@
+{
+  "name": "hailewis-porfolio",
+  "main": "publisher/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/auth/*", "/session", "/publish", "/status"]
+  },
+  "vars": {
+    "EDITOR_ORIGIN": "https://hailamday259-cmyk.github.io"
+  }
+}
