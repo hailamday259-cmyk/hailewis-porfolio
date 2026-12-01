@@ -11,5 +11,12 @@
   },
   "vars": {
     "EDITOR_ORIGIN": "https://hailamday259-cmyk.github.io"
+  },
+  // Preview versions share the Worker's secrets, so they must not accept the
+  // real editor. This origin matches no browser, leaving previews read-only.
+  "previews": {
+    "vars": {
+      "EDITOR_ORIGIN": "https://preview.invalid"
+    }
   }
 }

@@ -174,9 +174,35 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   border-right: 1.4px solid;
   transform: rotate(45deg);
 }
+.icon-up { transform: rotate(-90deg); }
 .icon-up-right { transform: rotate(-45deg); }
 .icon-down { transform: rotate(90deg); }
 .icon-left { transform: rotate(180deg); }
+
+.to-top {
+  display: grid;
+  position: fixed;
+  z-index: 4;
+  right: 24px;
+  bottom: 24px;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--divider);
+  border-radius: 50%;
+  background: #fffdf8;
+  color: var(--ink);
+  box-shadow: 0 6px 20px #35281f1f;
+  cursor: pointer;
+  /* Hidden state keeps the button out of the tab order until it is offered. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms, background 160ms ease;
+}
+.to-top.is-visible { visibility: visible; opacity: 1; transform: none; }
+.to-top:hover { background: #f4efe6; }
 
 .section-hero { padding-block: 124px 34px; }
 .section-hero h1 { margin-top: 12px; }
@@ -218,6 +244,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .section-hero { padding-top: 95px; }
 }
 @media (max-width: 599px) {
+  .to-top { right: 16px; bottom: 16px; width: 40px; height: 40px; }
   .tabs a { padding-inline: clamp(6px, 3vw, 14px); font-size: clamp(10px, 2.95vw, 13px); }
   .projects { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero h1, .section-hero h1 { font-size: 46px; }
@@ -293,9 +320,19 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   align-items: start;
   gap: 13px;
 }
+/* A label beside a list, not two equal columns: auto-fit gave the short label
+   half the row and left the rest of that half empty. */
+.portfolio-content .twocol {
+  grid-template-columns: minmax(0, 176px) minmax(0, 1fr);
+  gap: 8px 28px;
+}
+.portfolio-content .twocol ul { margin: 0; }
+@media (max-width: 699px) {
+  .portfolio-content .twocol { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
 .portfolio-content .sec > * + * { margin-top: 15px; }
 .portfolio-content .card, .portfolio-content .scol, .portfolio-content .rung,
-.portfolio-content .frame, .portfolio-content .outcome {
+.portfolio-content .frame, .portfolio-content .outcome, .portfolio-content .flowcase {
   padding: 15px;
   border: 1px solid var(--divider);
   border-radius: 13px;
@@ -312,6 +349,56 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .portfolio-content .shot img, .portfolio-content .flow img { display: block; width: 100%; height: auto; }
 .portfolio-content .ex figcaption { padding: 6px 10px 10px; font-size: 13px; color: var(--muted); }
 .portfolio-content .exn { color: var(--accent); margin-right: 7px; font-weight: 650; }
+/* The diagram sits inside the block that describes it, so the figure drops its
+   own frame and only the image keeps a border. */
+.portfolio-content .flowcase > p { max-width: 82ch; }
+.portfolio-content .flowcase figure.ex {
+  margin-top: 13px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.portfolio-content .flowcase .shot { padding: 0; }
+.portfolio-content .flowcase .shot img { border: 1px solid var(--divider); border-radius: 10px; }
+.portfolio-content .flowcase figcaption { padding: 9px 0 0; }
+/* Flat row of tools. The badge is a monogram until a real logo file exists;
+   swapping in <img class="tool-logo"> needs no other change. */
+.portfolio-content .toolrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.portfolio-content .tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  background: #fffaf3;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.portfolio-content .tool-mark, .portfolio-content .tool-logo {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.portfolio-content .tool-mark {
+  display: grid;
+  place-items: center;
+  background: #6f675c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.portfolio-content .tool-logo { object-fit: contain; }
 .portfolio-content .flow { overflow-x: auto; }
 .portfolio-content .flow img { min-width: 650px; border-radius: 12px; }
 .portfolio-content .ph { min-height: 112px; padding: 12px; border-radius: 8px; background: #eee1d1; }

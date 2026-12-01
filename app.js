@@ -27,6 +27,28 @@ function escapeText(text) {
   return text.replace(/[&<>"']/g, char => entities[char]);
 }
 
+function toolRow(project) {
+  const catalogue = portfolio.toolkit;
+  if (!catalogue || !project.tools?.length) return '';
+  const chosen = new Set(project.tools);
+  // Walk the catalogue, not the project, so every project lists tools in one order.
+  const chips = Object.entries(catalogue)
+    .filter(([id]) => chosen.has(id))
+    .map(([, tool]) => {
+      const badge = tool.logo
+        ? `<img class="tool-logo" src="${escapeText(tool.logo)}" alt="" width="22" height="22" loading="lazy">`
+        : `<span class="tool-mark"${/^#[0-9a-f]{3,8}$/i.test(tool.color || '') ? ` style="background:${tool.color}"` : ''}>${escapeText(tool.mark || tool.name.slice(0, 2))}</span>`;
+      return `<li class="tool">${badge}${escapeText(tool.name)}</li>`;
+    })
+    .join('');
+  if (!chips) return '';
+  const title = portfolio.labels.toolkit || 'Công cụ sử dụng';
+  return `<section class="sec">
+    <h2>${escapeText(title)}</h2>
+    <ul class="toolrow" aria-label="${escapeText(title)}">${chips}</ul>
+  </section>`;
+}
+
 function list(items) {
   return items.length ? `<ul>${items.map(item => `<li>${escapeText(item)}</li>`).join('')}</ul>` : '';
 }
@@ -128,7 +150,7 @@ function projectPage(project) {
     ${search || ads ? `<div class="portfolio-content">${search}${ads}</div>` : ''}
     ${project.gallery?.length ? `<section class="sec report-gallery" aria-label="Ảnh báo cáo"><h2>${escapeText(portfolio.labels.evidence)}</h2>${project.gallery.map(photo => `<figure><a data-evidence href="${escapeText(photo.image)}"><img src="${escapeText(photo.image)}" alt="${escapeText(photo.caption)}" loading="lazy"></a><figcaption>${escapeText(photo.caption)}</figcaption></figure>`).join('')}</section>` : ''}
     ${preview}
-    <div class="portfolio-content">${metrics}${details}</div>
+    <div class="portfolio-content">${metrics}${toolRow(project)}${details}</div>
   </article>`;
 }
 
@@ -341,6 +363,19 @@ async function start() {
   render({ anchor: true });
   window.addEventListener('storage', event => {
     if ([studioKey, additionsKey, null].includes(event.key)) location.reload();
+  });
+}
+
+const toTop = document.getElementById('to-top');
+if (toTop) {
+  // The button lives outside <main>, so re-rendering a view never drops it.
+  const sync = () => toTop.classList.toggle('is-visible', window.scrollY > 400);
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+  toTop.addEventListener('click', () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    document.querySelector('.tabs a')?.focus({ preventScroll: true });
   });
 }
 

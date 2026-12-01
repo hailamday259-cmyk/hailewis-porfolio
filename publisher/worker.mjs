@@ -30,9 +30,16 @@ async function github(token, path, method='GET', body) {
     body:body===undefined?undefined:JSON.stringify(body)
   });
   const data=await result.json();
-  if(!result.ok) failure(result.status===401?'Hãy đăng nhập GitHub lại.':
-    result.status===403?'GitHub chưa cấp đủ quyền cho ứng dụng.':
-    'GitHub chưa hoàn tất yêu cầu ('+result.status+').',result.status===401?401:502);
+  if(!result.ok) {
+    // GitHub names the missing permission in its own message, so keep both it
+    // and the call that failed: the generic text alone cannot be diagnosed.
+    const detail=' ['+method+' '+path.split('?')[0]+' → '+result.status+
+      (data.message?': '+data.message:'')+']';
+    failure((result.status===401?'Hãy đăng nhập GitHub lại.':
+      result.status===403?'GitHub chưa cấp đủ quyền cho ứng dụng.':
+      'GitHub chưa hoàn tất yêu cầu ('+result.status+').')+detail,
+      result.status===401?401:502);
+  }
   return data;
 }
 async function authorize(req,env) {
@@ -80,7 +87,9 @@ async function route(req, env) {
   if(req.method==='GET' && url.pathname==='/session') {
     const ref=await github(token,prefix+'/git/ref/heads/'+BRANCH);
     const file=await github(token,prefix+'/contents/content.js?ref='+ref.object.sha);
-    const text=new TextDecoder().decode(unb64(file.content.replace(/\s/g,'')));
+    // The contents API answers with an empty body above 1 MB, so read the blob itself.
+    const blob=file.encoding==='base64'?file:await github(token,prefix+'/git/blobs/'+file.sha);
+    const text=new TextDecoder().decode(unb64(blob.content.replace(/\s/g,'')));
     const original=JSON.parse(text.trim().slice('const portfolio = '.length,-1));
     const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(JSON.stringify(original)))),b=>b.toString(16).padStart(2,'0')).join('');
     return json({login:OWNER,head:ref.object.sha,fingerprint});
