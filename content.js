@@ -65,7 +65,7 @@ const portfolio = {
       "role": "Xây dựng website · Dự án độc lập",
       "details": [
         "Xây dựng website Fitbox trong lĩnh vực gym.",
-        "Xây dựng website du lịch và ăn uống Mr Paparazzi’s World cho khách hàng tại Úc."
+        "Xây dựng website du lịch và ăn uống Mr Paparazzi’s World cho khách hàng tại Úc. Đồng thời đảm nhiệm tối ưu quy trình vận hành AI tự động"
       ],
       "links": [
         {
@@ -619,5 +619,5 @@ const portfolio = {
     "visitSite": "Mở website trong tab mới",
     "footerExplore": "Khám phá"
   },
-  "edition": "1cf7a18f-9dd7-4af3-bc2c-96695ae75fdb"
+  "edition": "e45da348-0fcc-4b7b-bc69-370855285162"
 };
