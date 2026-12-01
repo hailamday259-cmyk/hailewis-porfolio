@@ -60,9 +60,9 @@ const portfolio = {
       ]
     },
     {
-      "company": "Fitbox & Mr Paparazzi’s World",
-      "period": "2026",
-      "role": "Xây dựng website · Dự án độc lập",
+      "company": "Fitbox GYM & Mr Paparazzi’s World",
+      "period": "2026 - Hiện tại",
+      "role": "Xây dựng website & Tối ưu SEO/GEO · Dự án độc lập",
       "details": [
         "Xây dựng website Fitbox trong lĩnh vực gym.",
         "Xây dựng website du lịch và ăn uống Mr Paparazzi’s World cho khách hàng tại Úc. Đồng thời đảm nhiệm tối ưu quy trình vận hành AI tự động"
@@ -619,5 +619,5 @@ const portfolio = {
     "visitSite": "Mở website trong tab mới",
     "footerExplore": "Khám phá"
   },
-  "edition": "e45da348-0fcc-4b7b-bc69-370855285162"
+  "edition": "7f6d5cd2-7f1e-49e5-80c4-84001a8590a3"
 };
