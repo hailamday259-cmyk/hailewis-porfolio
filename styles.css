@@ -293,9 +293,19 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   align-items: start;
   gap: 13px;
 }
+/* A label beside a list, not two equal columns: auto-fit gave the short label
+   half the row and left the rest of that half empty. */
+.portfolio-content .twocol {
+  grid-template-columns: minmax(0, 176px) minmax(0, 1fr);
+  gap: 8px 28px;
+}
+.portfolio-content .twocol ul { margin: 0; }
+@media (max-width: 699px) {
+  .portfolio-content .twocol { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
 .portfolio-content .sec > * + * { margin-top: 15px; }
 .portfolio-content .card, .portfolio-content .scol, .portfolio-content .rung,
-.portfolio-content .frame, .portfolio-content .outcome {
+.portfolio-content .frame, .portfolio-content .outcome, .portfolio-content .flowcase {
   padding: 15px;
   border: 1px solid var(--divider);
   border-radius: 13px;
@@ -312,6 +322,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .portfolio-content .shot img, .portfolio-content .flow img { display: block; width: 100%; height: auto; }
 .portfolio-content .ex figcaption { padding: 6px 10px 10px; font-size: 13px; color: var(--muted); }
 .portfolio-content .exn { color: var(--accent); margin-right: 7px; font-weight: 650; }
+/* The diagram sits inside the block that describes it, so the figure drops its
+   own frame and only the image keeps a border. */
+.portfolio-content .flowcase > p { max-width: 82ch; }
+.portfolio-content .flowcase figure.ex {
+  margin-top: 13px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.portfolio-content .flowcase .shot { padding: 0; }
+.portfolio-content .flowcase .shot img { border: 1px solid var(--divider); border-radius: 10px; }
+.portfolio-content .flowcase figcaption { padding: 9px 0 0; }
 .portfolio-content .flow { overflow-x: auto; }
 .portfolio-content .flow img { min-width: 650px; border-radius: 12px; }
 .portfolio-content .ph { min-height: 112px; padding: 12px; border-radius: 8px; background: #eee1d1; }
