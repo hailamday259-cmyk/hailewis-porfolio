@@ -57,7 +57,7 @@ form.addEventListener('submit', async event => {
   }
   pin.value = '';
   try {
-    for (const url of ['./content.js','./entries.js','./studio-store.js','./vendor/jszip.min.js']) await loadScript(url);
+    for (const url of ['./content.js','./publisher-config.js','./entries.js','./studio-store.js','./vendor/jszip.min.js']) await loadScript(url);
     document.title = 'Chỉnh sửa portfolio';
     document.body.innerHTML = app.html;
     document.getElementById('lock-editor').onclick = () => location.reload();
