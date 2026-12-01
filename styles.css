@@ -174,9 +174,35 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   border-right: 1.4px solid;
   transform: rotate(45deg);
 }
+.icon-up { transform: rotate(-90deg); }
 .icon-up-right { transform: rotate(-45deg); }
 .icon-down { transform: rotate(90deg); }
 .icon-left { transform: rotate(180deg); }
+
+.to-top {
+  display: grid;
+  position: fixed;
+  z-index: 4;
+  right: 24px;
+  bottom: 24px;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--divider);
+  border-radius: 50%;
+  background: #fffdf8;
+  color: var(--ink);
+  box-shadow: 0 6px 20px #35281f1f;
+  cursor: pointer;
+  /* Hidden state keeps the button out of the tab order until it is offered. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms, background 160ms ease;
+}
+.to-top.is-visible { visibility: visible; opacity: 1; transform: none; }
+.to-top:hover { background: #f4efe6; }
 
 .section-hero { padding-block: 124px 34px; }
 .section-hero h1 { margin-top: 12px; }
@@ -218,6 +244,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .section-hero { padding-top: 95px; }
 }
 @media (max-width: 599px) {
+  .to-top { right: 16px; bottom: 16px; width: 40px; height: 40px; }
   .tabs a { padding-inline: clamp(6px, 3vw, 14px); font-size: clamp(10px, 2.95vw, 13px); }
   .projects { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero h1, .section-hero h1 { font-size: 46px; }
