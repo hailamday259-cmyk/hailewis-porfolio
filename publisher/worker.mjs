@@ -30,9 +30,16 @@ async function github(token, path, method='GET', body) {
     body:body===undefined?undefined:JSON.stringify(body)
   });
   const data=await result.json();
-  if(!result.ok) failure(result.status===401?'Hãy đăng nhập GitHub lại.':
-    result.status===403?'GitHub chưa cấp đủ quyền cho ứng dụng.':
-    'GitHub chưa hoàn tất yêu cầu ('+result.status+').',result.status===401?401:502);
+  if(!result.ok) {
+    // GitHub names the missing permission in its own message, so keep both it
+    // and the call that failed: the generic text alone cannot be diagnosed.
+    const detail=' ['+method+' '+path.split('?')[0]+' → '+result.status+
+      (data.message?': '+data.message:'')+']';
+    failure((result.status===401?'Hãy đăng nhập GitHub lại.':
+      result.status===403?'GitHub chưa cấp đủ quyền cho ứng dụng.':
+      'GitHub chưa hoàn tất yêu cầu ('+result.status+').')+detail,
+      result.status===401?401:502);
+  }
   return data;
 }
 async function authorize(req,env) {
