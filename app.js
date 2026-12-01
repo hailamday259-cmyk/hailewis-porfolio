@@ -344,4 +344,17 @@ async function start() {
   });
 }
 
+const toTop = document.getElementById('to-top');
+if (toTop) {
+  // The button lives outside <main>, so re-rendering a view never drops it.
+  const sync = () => toTop.classList.toggle('is-visible', window.scrollY > 400);
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+  toTop.addEventListener('click', () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    document.querySelector('.tabs a')?.focus({ preventScroll: true });
+  });
+}
+
 start();
