@@ -52,6 +52,19 @@
       background: var(--card);
     }
     .next p { margin: 0 0 12px; font-size: 14px; }
+    .diag { margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .diag summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+    .diag pre {
+      margin: 10px 0 0;
+      padding: 12px;
+      overflow-x: auto;
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
     .job { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--divider); }
     .job:first-of-type { border-top: 0; }
     .job h2 { font-size: 19px; letter-spacing: -.02em; }
@@ -102,6 +115,10 @@
       <i>“Một tab khác đã lưu phiên bản mới”</i>: tab đó giữ bản nháp cũ hơn và
       không thấy phần vừa tick. Luôn mở trình chỉnh sửa <b>sau</b> khi ghi.</p>
     <p class="note" id="status">Đang tải…</p>
+    <details class="diag" id="diag">
+      <summary>Thông tin bản nháp (để gỡ lỗi)</summary>
+      <pre id="diag-text">—</pre>
+    </details>
     <div id="jobs"></div>
     <div class="bar" hidden id="bar">
       <button class="button button-primary" type="button" id="save">Ghi vào bản nháp</button>
@@ -134,6 +151,22 @@
     let record = null;
     try { record = await studioRecord('readonly'); }
     catch { say(statusLine, 'Trình duyệt không cho đọc bộ nhớ cục bộ, nên không ghi được bản nháp.'); return; }
+
+    // The editor refuses to publish when it thinks another tab wrote the record,
+    // and its own code is encrypted, so report the record's shape for diagnosis.
+    const describe = rec => {
+      if (!rec) return 'Chưa có bản ghi nào trong IndexedDB.';
+      const lines = ['khoá: portfolio:' + (portfolio.edition || 'hailewis-original'), 'các trường:'];
+      for (const [key, value] of Object.entries(rec)) {
+        const kind = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
+        const shown = kind === 'object' || kind === 'array'
+          ? '{' + Object.keys(value).slice(0, 12).join(', ') + '}'
+          : JSON.stringify(value);
+        lines.push('  ' + key + ' (' + kind + ') = ' + String(shown).slice(0, 200));
+      }
+      return lines.join('\n');
+    };
+    document.getElementById('diag-text').textContent = describe(record);
 
     const base = record?.data ? structuredClone(record.data) : structuredClone(portfolio);
     say(statusLine, record
