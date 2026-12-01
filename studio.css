@@ -14,3 +14,12 @@
 .lock-screen button {justify-self:start}
 #unlock-status {margin-top:12px;color:var(--muted);min-height:1.5em}
 #lock-editor {margin-top:10px}
+
+.side-task {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--divider);
+  color: var(--muted);
+  font-size: 14px;
+}
+.side-task a { color: var(--accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }

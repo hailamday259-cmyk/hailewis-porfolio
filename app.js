@@ -342,7 +342,8 @@ async function start() {
     if (key !== 'profile' || settings.profile !== 'Công tác') pageNames[key] = settings[key];
   }
   for (const key of Object.keys(collections)) collections[key] = settings[key];
-  for (const key of ['accent','paper','ink']) document.documentElement.style.setProperty('--' + key, settings[key]);
+  // Written as --light-*: the dark palette redefines the resolved token instead.
+  for (const key of ['accent','paper','ink']) document.documentElement.style.setProperty('--light-' + key, settings[key]);
   const footerHeadings = document.querySelectorAll('.footer-heading');
   footerHeadings[0].textContent = portfolio.labels.footerExplore;
   footerHeadings[1].textContent = portfolio.labels.contact;
@@ -364,6 +365,32 @@ async function start() {
   window.addEventListener('storage', event => {
     if ([studioKey, additionsKey, null].includes(event.key)) location.reload();
   });
+}
+
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) {
+  const themeKey = 'portfolio-theme';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const read = () => { try { return localStorage.getItem(themeKey); } catch { return null; } };
+
+  const apply = theme => {
+    document.documentElement.dataset.theme = theme;
+    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    const label = theme === 'dark' ? 'Chuyển sang nền sáng' : 'Chuyển sang nền tối';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+    if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+  };
+
+  apply(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(themeKey, next); } catch { /* the choice then lasts this visit only */ }
+    apply(next);
+  });
+  // Follow the system only while the reader has not picked a side themselves.
+  system.addEventListener('change', event => { if (!read()) apply(event.matches ? 'dark' : 'light'); });
 }
 
 const toTop = document.getElementById('to-top');

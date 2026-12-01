@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hồ sơ Lâm Hoàng Hải, SEO Lead miền Nam tại SEODO. Case study SEO, kinh nghiệm công tác và AI Automation.">
   <meta name="theme-color" content="#f8f6f1">
+  <script>
+    /* Resolve the theme before first paint, so the page never flashes the wrong one. */
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("portfolio-theme"); } catch { /* storage can be blocked */ }
+      const dark = saved === "dark" || (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
   <link rel="icon" href="data:,">
   <title>Lâm Hoàng Hải — SEO Portfolio</title>
   <link rel="stylesheet" href="./styles.css">
@@ -22,6 +31,11 @@
       <a href="?view=lab" data-view="lab">AI &amp; Automation</a>
       <a href="?view=profile" data-view="profile">Công tác</a>
     </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle">
+      <svg class="icon-moon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M16.4 12.9A7.2 7.2 0 0 1 7.1 3.6 7.2 7.2 0 1 0 16.4 12.9Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.8" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.7v2.1M10 16.2v2.1M18.3 10h-2.1M3.8 10H1.7M15.9 4.1l-1.5 1.5M5.6 14.4l-1.5 1.5M15.9 15.9l-1.5-1.5M5.6 5.6 4.1 4.1"/></g></svg>
+      <span class="visually-hidden">Đổi nền sáng tối</span>
+    </button>
   </header>
   <main id="content" tabindex="-1"></main>
   <noscript><p class="shell noscript-note">Bật JavaScript để xem hồ sơ Lâm Hoàng Hải.</p></noscript>
