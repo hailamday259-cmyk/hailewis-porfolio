@@ -32,6 +32,26 @@
       background: var(--paper);
     }
     .bar output { font-size: 14px; color: var(--muted); }
+    .steps { max-width: 70ch; margin: 14px 0 0; padding-left: 22px; color: var(--muted); font-size: 14px; }
+    .steps li { margin-top: 4px; }
+    .steps b, .warn b, .warn i { color: var(--ink); }
+    .warn {
+      max-width: 70ch;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--accent);
+      background: var(--card);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .next {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    .next p { margin: 0 0 12px; font-size: 14px; }
     .job { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--divider); }
     .job:first-of-type { border-top: 0; }
     .job h2 { font-size: 19px; letter-spacing: -.02em; }
@@ -70,15 +90,27 @@
     <p><a class="back-link" href="./editor.html">← Về trình chỉnh sửa</a></p>
     <h1>Chọn công cụ cho dự án</h1>
     <p>
-      Tick công cụ đã dùng cho từng dự án, rồi bấm <b>Ghi vào bản nháp</b>. Sang
-      trình chỉnh sửa, tải lại trang và bấm <b>Lưu &amp; xuất bản</b> là lên website.
+      Tick công cụ đã dùng cho từng dự án, rồi bấm <b>Ghi vào bản nháp</b>.
     </p>
+    <ol class="steps">
+      <li>Tick công cụ bên dưới.</li>
+      <li>Bấm <b>Ghi vào bản nháp</b>.</li>
+      <li><b>Đóng mọi tab trình chỉnh sửa đang mở</b>, rồi mở lại bằng nút hiện ra sau khi ghi.</li>
+      <li>Trong trình chỉnh sửa, bấm <b>Lưu &amp; xuất bản</b>.</li>
+    </ol>
+    <p class="warn">Quay lại một tab trình chỉnh sửa mở từ trước sẽ báo
+      <i>“Một tab khác đã lưu phiên bản mới”</i>: tab đó giữ bản nháp cũ hơn và
+      không thấy phần vừa tick. Luôn mở trình chỉnh sửa <b>sau</b> khi ghi.</p>
     <p class="note" id="status">Đang tải…</p>
     <div id="jobs"></div>
     <div class="bar" hidden id="bar">
       <button class="button button-primary" type="button" id="save">Ghi vào bản nháp</button>
       <button class="button" type="button" id="drop">Xoá bản nháp của trình duyệt này</button>
       <output id="result"></output>
+    </div>
+    <div class="next" hidden id="next">
+      <p id="next-text"></p>
+      <a class="button button-primary" href="./editor.html">Mở trình chỉnh sửa</a>
     </div>
   </main>
 
@@ -185,7 +217,12 @@
           return next;
         });
         const total = [...chosen.values()].reduce((sum, list) => sum + list.length, 0);
-        say(result, 'Đã ghi ' + total + ' lựa chọn cho ' + chosen.size + ' dự án. Mở trình chỉnh sửa, tải lại trang rồi bấm Lưu & xuất bản.');
+        say(result, 'Đã ghi ' + total + ' lựa chọn cho ' + chosen.size + ' dự án.');
+        // Send the reader to a fresh editor: a tab opened earlier holds an older draft.
+        say(document.getElementById('next-text'),
+          'Đóng mọi tab trình chỉnh sửa đang mở, rồi mở lại bằng nút dưới đây. '
+          + 'Mở xong bấm Lưu & xuất bản là ' + total + ' lựa chọn này lên website.');
+        document.getElementById('next').hidden = false;
       } catch (error) {
         say(result, 'Chưa ghi được: ' + error.message);
       }
