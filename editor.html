@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<title>Chỉnh sửa portfolio</title><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./studio.css">
+<script defer src="./content.js"></script><script defer src="./entries.js"></script>
+<script defer src="./studio-store.js"></script><script defer src="./vendor/jszip.min.js"></script>
+<script defer src="./editor.js"></script></head>
+<body><main class="studio"><header><a class="back-link" href="./">← Về portfolio</a>
+<h1>Chỉnh sửa portfolio</h1><p>Sửa nội dung và ảnh, lưu để xem trên trình duyệt này, rồi xuất ZIP để mang toàn bộ website sang máy khác.</p></header>
+<div class="studio-bar"><button id="save" class="button button-primary" type="button" disabled>Lưu thay đổi</button>
+<a class="button" id="preview" href="./" target="_blank" rel="noopener">Xem portfolio</a>
+<button class="button" id="export" type="button" disabled>Xuất website ZIP</button></div>
+<p id="status" role="status">Đang tải nội dung…</p>
+<div class="studio-layout"><nav id="sections" aria-label="Phần cần chỉnh sửa"></nav><section id="panel" aria-label="Nội dung chỉnh sửa"></section></div>
+</main></body></html>

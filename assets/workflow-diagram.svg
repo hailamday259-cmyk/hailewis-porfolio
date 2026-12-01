@@ -1,0 +1,59 @@
+<svg role="img" aria-label="Sơ đồ quy trình bốn giai đoạn: bắt tín hiệu trend, chấm điểm và viết kịch bản, sản xuất video, duyệt và đăng, kèm vòng lặp dữ liệu quay về bước chấm điểm" viewBox="0 0 1180 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar" orient="auto-start-reverse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7">
+          <path d="M0,0 L10,5 L0,10 z" fill="#5C7D9B"/>
+        </marker>
+        <marker id="arS" orient="auto-start-reverse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7">
+          <path d="M0,0 L10,5 L0,10 z" fill="#E8A33D"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="16" width="255" height="200" fill="#12161A" stroke="#222A31"/>
+      <rect x="0" y="16" width="255" height="46" fill="#171D22"/>
+      <text x="13" y="34" fill="#E8A33D" font-size="9.5" letter-spacing="1.6">GIAI ĐOẠN 01</text>
+      <text x="13" y="53" fill="#EAEDEF" font-size="14.5" font-weight="600">Bắt tín hiệu trend</text>
+      <rect x="12" y="78" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="21" y="92.5" fill="#A6B0B8" font-size="10.5">Trending sound &amp; hashtag TikTok</text>
+      <rect x="12" y="104" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="21" y="118.5" fill="#A6B0B8" font-size="10.5">Video outlier trên YouTube / Shorts</text>
+      <rect x="12" y="130" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="21" y="144.5" fill="#A6B0B8" font-size="10.5">Google Trends + truy vấn mới trong GSC</text>
+      <rect x="12" y="156" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="21" y="170.5" fill="#A6B0B8" font-size="10.5">Bình luận &amp; câu hỏi của khách</text>
+      <text x="13" y="200" fill="#76818A" font-size="9.5" letter-spacing="1">QUÉT TỰ ĐỘNG MỖI 2 GIỜ</text>
+
+      <path d="M261 116 H 302" stroke="#5C7D9B" stroke-width="1.5" marker-end="url(#ar)"/>
+
+      <rect x="308" y="16" width="255" height="200" fill="#12161A" stroke="#222A31"/>
+      <rect x="308" y="16" width="255" height="46" fill="#171D22"/>
+      <text x="321" y="34" fill="#E8A33D" font-size="9.5" letter-spacing="1.6">GIAI ĐOẠN 02</text>
+      <text x="321" y="53" fill="#EAEDEF" font-size="14.5" font-weight="600">Chấm điểm &amp; viết kịch bản</text>
+      <rect x="320" y="78" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="329" y="92.5" fill="#A6B0B8" font-size="10.5">Chấm điểm trend thang 0–100</text>
+      <rect x="320" y="104" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="329" y="118.5" fill="#A6B0B8" font-size="10.5">Lọc theo ngưỡng, bỏ trend bão hoà</text>
+      <rect x="320" y="130" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="329" y="144.5" fill="#A6B0B8" font-size="10.5">AI viết kịch bản 30–40 giây</text>
+      <rect x="320" y="156" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="329" y="170.5" fill="#A6B0B8" font-size="10.5">Chốt hook trong 3 giây đầu</text>
+      <text x="321" y="200" fill="#76818A" font-size="9.5" letter-spacing="1">GIỌNG THƯƠNG HIỆU CỐ ĐỊNH</text>
+
+      <path d="M569 116 H 610" stroke="#5C7D9B" stroke-width="1.5" marker-end="url(#ar)"/>
+
+      <rect x="616" y="16" width="255" height="200" fill="#12161A" stroke="#222A31"/>
+      <rect x="616" y="16" width="255" height="46" fill="#171D22"/>
+      <text x="629" y="34" fill="#E8A33D" font-size="9.5" letter-spacing="1.6">GIAI ĐOẠN 03</text>
+      <text x="629" y="53" fill="#EAEDEF" font-size="14.5" font-weight="600">Sản xuất</text>
+      <rect x="628" y="78" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="637" y="92.5" fill="#A6B0B8" font-size="10.5">Sinh keyframe và cảnh b-roll</text>
+      <rect x="628" y="104" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="637" y="118.5" fill="#A6B0B8" font-size="10.5">Dựng video từ ảnh, thêm chuyển cảnh</text>
+      <rect x="628" y="130" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="637" y="144.5" fill="#A6B0B8" font-size="10.5">Giọng đọc TTS theo kịch bản</text>
+      <rect x="628" y="156" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="637" y="170.5" fill="#A6B0B8" font-size="10.5">Phụ đề bám theo từng từ</text>
+      <text x="629" y="200" fill="#76818A" font-size="9.5" letter-spacing="1">XUẤT 9:16 · 1:1 · 16:9</text>
+
+      <path d="M877 116 H 918" stroke="#5C7D9B" stroke-width="1.5" marker-end="url(#ar)"/>
+
+      <rect x="924" y="16" width="255" height="200" fill="#12161A" stroke="#222A31"/>
+      <rect x="924" y="16" width="255" height="46" fill="#171D22"/>
+      <text x="937" y="34" fill="#E8A33D" font-size="9.5" letter-spacing="1.6">GIAI ĐOẠN 04</text>
+      <text x="937" y="53" fill="#EAEDEF" font-size="14.5" font-weight="600">Duyệt &amp; đăng</text>
+      <rect x="936" y="78" width="231" height="21" fill="#2A2012" stroke="#E8A33D"/><text x="945" y="92.5" fill="#E8A33D" font-size="10.5">Người duyệt — bắt buộc trước khi đăng</text>
+      <rect x="936" y="104" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="945" y="118.5" fill="#A6B0B8" font-size="10.5">Đăng TikTok · Reels · Shorts</text>
+      <rect x="936" y="130" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="945" y="144.5" fill="#A6B0B8" font-size="10.5">Ghi log bài đăng vào Google Sheets</text>
+      <rect x="936" y="156" width="231" height="21" fill="#0A0C0E" stroke="#222A31"/><text x="945" y="170.5" fill="#A6B0B8" font-size="10.5">Đo kết quả mốc 24 giờ và 72 giờ</text>
+      <text x="937" y="200" fill="#76818A" font-size="9.5" letter-spacing="1">KHÔNG CÓ BÀI NÀO TỰ ĐĂNG</text>
+
+      <path d="M1051 216 V 258 H 435 V 222" stroke="#E8A33D" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arS)"/>
+      <text x="743" y="277" fill="#E8A33D" font-size="10.5" text-anchor="middle" letter-spacing=".5">Số liệu 24h / 72h quay lại bước chấm điểm — trend nào ra kết quả thì được cộng điểm ở lần sau</text>
+    </svg>
