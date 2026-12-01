@@ -377,7 +377,10 @@ const portfolio = {
       "tools": [
         "ga4",
         "gsc"
-      ]
+      ],
+      "gallery": [],
+      "url": "https://memoryzone.com.vn/",
+      "embed": true
     },
     {
       "id": "bone-pot",
@@ -650,7 +653,7 @@ const portfolio = {
     "footerExplore": "Khám phá",
     "toolkit": "Công cụ sử dụng"
   },
-  "edition": "7f6d5cd2-7f1e-49e5-80c4-84001a8590a3",
+  "edition": "123ceb9a-29cb-4a24-88c1-7a367e7a30bb",
   "toolkit": {
     "wordpress": {
       "name": "WordPress",
