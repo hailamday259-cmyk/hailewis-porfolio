@@ -325,11 +325,17 @@ const portfolio = {
       "title": "Zanvis Neon",
       "meta": "2022 · Xây dựng website & SEO · Khoảng 6 tháng",
       "summary": "Phụ trách xây dựng website và triển khai SEO cho Zanvis, thương hiệu chuyên đèn neon.",
-      "details": [],
+      "details": [
+        "- Xây dựng giao diện trên Shopify",
+        "- Tối ưu độ tương phản tăng thêm bắt mắt"
+      ],
       "url": "https://zanvis.com/",
       "siteSnapshot": "assets/zanvis-homepage.jpg",
       "logo": "assets/logos/zanvis.webp",
-      "logoDark": true
+      "logoDark": true,
+      "gallery": [],
+      "embed": true,
+      "wideEmbed": true
     },
     {
       "id": "memoryzone",
@@ -472,11 +478,6 @@ const portfolio = {
           "path": "https://drive.google.com/file/d/1iVb9P4arMMgCqlevyOp_yB_k7K4FJxQy/view?usp=drivesdk"
         },
         {
-          "id": "1HYwj5Ie61PCF3D98nkw7hhZ-T3pImaKE",
-          "title": "Phuket best food isnt Thai",
-          "path": "https://drive.google.com/file/d/1HYwj5Ie61PCF3D98nkw7hhZ-T3pImaKE/view?usp=drivesdk"
-        },
-        {
           "id": "1CcGop3yJ2dAx9JrsM0RiR45JrqIm-fdv",
           "title": "Thailand's ATM rob you Politely",
           "path": "https://drive.google.com/file/d/1CcGop3yJ2dAx9JrsM0RiR45JrqIm-fdv/view?usp=drivesdk"
@@ -497,16 +498,6 @@ const portfolio = {
           "path": "https://drive.google.com/file/d/1e3F4gNKzVT4z7I6QJhbdyJB6w_afFLwq/view?usp=drivesdk"
         },
         {
-          "id": "1FjgrNErTZ0INSyPZG2K5ujcfAi8ErAF7",
-          "title": "Lacy’s Beach Club Moments in Koh Samui, Thailand",
-          "path": "https://drive.google.com/file/d/1FjgrNErTZ0INSyPZG2K5ujcfAi8ErAF7/view?usp=drivesdk"
-        },
-        {
-          "id": "1jqkl5msfdWg1svsLg1U5KpME7pH6qgp4",
-          "title": "Lacy-Charlie-Siena Sukhothai by Bicycle",
-          "path": "https://drive.google.com/file/d/1jqkl5msfdWg1svsLg1U5KpME7pH6qgp4/view?usp=drivesdk"
-        },
-        {
           "id": "1nRUYlboTcD4UVYXmiZIhLlWyzQ9bIEL9",
           "title": "Lacy in El Nido, Philippines",
           "path": "https://drive.google.com/file/d/1nRUYlboTcD4UVYXmiZIhLlWyzQ9bIEL9/view?usp=drivesdk"
@@ -522,41 +513,6 @@ const portfolio = {
           "path": "https://drive.google.com/file/d/1fhfKFL0RQeOoz7gSTuNqirTNrOoNHR1B/view?usp=drivesdk"
         },
         {
-          "id": "1P6Zdpz0k5Ic2DshKe5AWZpjavBv6am_B",
-          "title": "79-koh-samui-immersive-pov-5min-preview-v1",
-          "path": "https://drive.google.com/file/d/1P6Zdpz0k5Ic2DshKe5AWZpjavBv6am_B/view?usp=drivesdk"
-        },
-        {
-          "id": "1Hd8mGT2jEqUyUl-QUuwEJfvaJf692jXd",
-          "title": "79-beach-club-koh-samui-english-short-v3-final",
-          "path": "https://drive.google.com/file/d/1Hd8mGT2jEqUyUl-QUuwEJfvaJf692jXd/view?usp=drivesdk"
-        },
-        {
-          "id": "1tykeve8xm5YT-VtH606402qFRnNfmtBS",
-          "title": "79-beach-club-koh-samui-5min-preview-v3",
-          "path": "https://drive.google.com/file/d/1tykeve8xm5YT-VtH606402qFRnNfmtBS/view?usp=drivesdk"
-        },
-        {
-          "id": "1N2g4fCaeK888CM5LOifyoBPzjHy_4TcT",
-          "title": "79-beach-club-koh-samui-english-short-v1",
-          "path": "https://drive.google.com/file/d/1N2g4fCaeK888CM5LOifyoBPzjHy_4TcT/view?usp=drivesdk"
-        },
-        {
-          "id": "12evQdJDMm9BOFSDJEK-J8F4vjaFJ3GyG",
-          "title": "79-koh-samui-preview-v1",
-          "path": "https://drive.google.com/file/d/12evQdJDMm9BOFSDJEK-J8F4vjaFJ3GyG/view?usp=drivesdk"
-        },
-        {
-          "id": "1tIApRkV-2RhTOhR3t2_jboFmAnw0a9g_",
-          "title": "Lucky’s Secret Halloween Mission",
-          "path": "https://drive.google.com/file/d/1tIApRkV-2RhTOhR3t2_jboFmAnw0a9g_/view?usp=drivesdk"
-        },
-        {
-          "id": "1dIVn2DW0xHsglmppxBoEdVM6FK6_zm9w",
-          "title": "Lucky’s Definition of Home",
-          "path": "https://drive.google.com/file/d/1dIVn2DW0xHsglmppxBoEdVM6FK6_zm9w/view?usp=drivesdk"
-        },
-        {
           "id": "13RIgBzWElChuovpyS5eZYyR8-rsYfz3O",
           "title": "Lacy & Lucky — Resort Adventure",
           "path": "https://drive.google.com/file/d/13RIgBzWElChuovpyS5eZYyR8-rsYfz3O/view?usp=drivesdk"
@@ -565,16 +521,6 @@ const portfolio = {
           "id": "1tCkxm1Gw_up6GQFe-Dr0xx0KM4MMa4BO",
           "title": "Convience Store in Thailand",
           "path": "https://drive.google.com/file/d/1tCkxm1Gw_up6GQFe-Dr0xx0KM4MMa4BO/view?usp=drivesdk"
-        },
-        {
-          "id": "1TQLSGLwLYFUyA27ITVD_3UBYJmUMslZW",
-          "title": "Phuket Beyond the Beaches edited",
-          "path": "https://drive.google.com/file/d/1TQLSGLwLYFUyA27ITVD_3UBYJmUMslZW/view?usp=drivesdk"
-        },
-        {
-          "id": "1eXI0Jd_KS9icwjWEpwuIGZy2bzrCmIGq",
-          "title": "Lacy in Bangkok final 3",
-          "path": "https://drive.google.com/file/d/1eXI0Jd_KS9icwjWEpwuIGZy2bzrCmIGq/view?usp=drivesdk"
         },
         {
           "id": "1rWey9ZdEX7olXdo050hloyfDMj_kcRQ8",
@@ -629,5 +575,5 @@ const portfolio = {
     "visitSite": "Mở website trong tab mới",
     "footerExplore": "Khám phá"
   },
-  "edition": "816f309d-70f8-4b18-ab9b-4106ae6591a6"
+  "edition": "e414ea11-bbc2-484b-98e1-7abb96602051"
 };
