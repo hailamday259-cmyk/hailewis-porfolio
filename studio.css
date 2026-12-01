@@ -6,3 +6,11 @@
 #panel details{padding:8px 12px;margin:8px 0;border:1px solid var(--divider);border-radius:9px;background:#fffdf8}#panel summary{cursor:pointer;padding:4px;font-weight:600;overflow-wrap:anywhere}
 .studio-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:9px 0}.studio-thumb{display:block;max-width:230px;max-height:105px;object-fit:contain;margin:6px 0}.help{color:var(--muted);font-size:.9rem}.report-gallery img{display:block;width:100%;height:auto;object-fit:contain}
 @media(max-width:690px){.studio-layout{grid-template-columns:1fr}#sections{flex-direction:row;flex-wrap:wrap}.studio{padding-top:18px}}
+
+.lock-screen {max-width:32rem;padding-top:clamp(48px,12vh,120px)}
+.lock-screen h1 {margin:24px 0;font:500 clamp(30px,5vw,42px)/1.15 Georgia,serif}
+.lock-screen form {display:grid;gap:12px}
+.lock-screen input {padding:12px;border:1px solid var(--divider);border-radius:8px;font:inherit}
+.lock-screen button {justify-self:start}
+#unlock-status {margin-top:12px;color:var(--muted);min-height:1.5em}
+#lock-editor {margin-top:10px}

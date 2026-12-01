@@ -60,6 +60,7 @@
   "content.js",
   "editor.html",
   "editor.js",
+  "editor.payload.json",
   "entries.js",
   "index.html",
   "portfolio-additions.json",

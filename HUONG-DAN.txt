@@ -8,7 +8,7 @@ Mở http://localhost:8765/ để xem và http://localhost:8765/editor.html đ�
 Giữ Terminal mở trong lúc sử dụng. Nhấn Ctrl+C để dừng.
 
 CHỈNH SỬA
-Vào Quản lý nội dung ở chân trang. Trong Dự án nổi bật, chọn tên dự án để thay logo, ảnh bìa hoặc mở Ảnh báo cáo dự án > Thêm mục. Chọn ảnh PNG/JPEG/WebP trên máy, điền chú thích. Có thể thêm, xóa, sắp xếp dự án, ảnh và mốc công tác. Mục AI & Automation cho phép thay liên kết đào tạo và video mẫu.
+Mở trực tiếp editor.html qua HTTPS hoặc localhost và nhập mã bảo mật để chỉnh sửa. Khi làm xong, chọn Khóa trình chỉnh sửa. Trong Dự án nổi bật, chọn tên dự án để thay logo, ảnh bìa hoặc mở Ảnh báo cáo dự án > Thêm mục. Chọn ảnh PNG/JPEG/WebP trên máy, điền chú thích. Có thể thêm, xóa, sắp xếp dự án, ảnh và mốc công tác. Mục AI & Automation cho phép thay liên kết đào tạo và video mẫu.
 Chọn Lưu thay đổi để xem ngay trên trình duyệt và địa chỉ đang dùng. Chọn Xuất website ZIP để tải bản đầy đủ, gồm cả ảnh tải từ máy và toàn bộ trình chỉnh sửa. Giải nén bản mới vào thư mục mới để lưu phiên bản. Khi triển khai, tải nội dung thư mục này lên hosting tĩnh tại cùng một đường dẫn.
 Các website và video được nhúng tiếp tục dùng URL bên ngoài và cần kết nối Internet cùng quyền xem của nguồn. Ảnh dùng đường dẫn HTTPS bên ngoài cũng cần truy cập được nguồn đó.
 Để sửa bố cục hoặc mã nguồn, mở index.html, app.js và styles.css. Dữ liệu nằm trong content.js, ảnh có sẵn nằm trong assets/. Các ảnh bạn tải mới được lưu nguyên dữ liệu trong content.js của ZIP. Nếu bổ sung tệp thủ công, thêm đường dẫn vào bundle-files.json để lần xuất kế tiếp bao gồm tệp đó.
