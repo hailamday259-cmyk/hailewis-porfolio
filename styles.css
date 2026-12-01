@@ -361,6 +361,44 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .portfolio-content .flowcase .shot { padding: 0; }
 .portfolio-content .flowcase .shot img { border: 1px solid var(--divider); border-radius: 10px; }
 .portfolio-content .flowcase figcaption { padding: 9px 0 0; }
+/* Flat row of tools. The badge is a monogram until a real logo file exists;
+   swapping in <img class="tool-logo"> needs no other change. */
+.portfolio-content .toolrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.portfolio-content .tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  background: #fffaf3;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.portfolio-content .tool-mark, .portfolio-content .tool-logo {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.portfolio-content .tool-mark {
+  display: grid;
+  place-items: center;
+  background: #6f675c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.portfolio-content .tool-logo { object-fit: contain; }
 .portfolio-content .flow { overflow-x: auto; }
 .portfolio-content .flow img { min-width: 650px; border-radius: 12px; }
 .portfolio-content .ph { min-height: 112px; padding: 12px; border-radius: 8px; background: #eee1d1; }
